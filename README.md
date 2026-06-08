@@ -624,18 +624,18 @@ classDiagram
 ```mermaid
 sequenceDiagram
     actor Citizen
-    participant APP as Application Svc
-    participant PAY as Payment Svc
-    participant RISK as Risk Svc
-    participant OFF as Officer
-    Citizen->>APP: submitApplication(docs)
-    APP->>PAY: requestPayment(fee)
+    participant APP as ApplicationSvc
+    participant PAY as PaymentSvc
+    participant RISK as RiskSvc
+    participant OFC as Officer
+    Citizen->>APP: submitApplication
+    APP->>PAY: requestPayment
     PAY-->>APP: paid
-    APP->>RISK: assess(applicationId)
-    RISK-->>APP: channel = Yellow
-    APP->>OFF: routeForApproval(Yellow)
-    OFF-->>APP: approved
-    APP-->>Citizen: passport in process
+    APP->>RISK: assess
+    RISK-->>APP: channelYellow
+    APP->>OFC: routeForApproval
+    OFC-->>APP: approved
+    APP-->>Citizen: passportInProcess
 ```
 
 **c. Package diagram (high-level structure):**
